@@ -1,0 +1,55 @@
+{
+  "name": "qorongu-qasr-3d",
+  "version": "3.6.0",
+  "description": "Qorong'i Qasr 3D — Sarguzasht & Horror (Windows EXE + Android APK)",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:win-portable": "electron-builder --win portable",
+    "android:init": "npx cap add android && npx cap sync android",
+    "android:sync": "npx cap sync android"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/android": "^6.1.0"
+  },
+  "build": {
+    "appId": "uz.iskandar.qoronguqasr",
+    "productName": "Qorongu Qasr 3D",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.js",
+      "www/**/*",
+      "build/icon.ico",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

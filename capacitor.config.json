@@ -1,0 +1,9 @@
+{
+  "appId": "uz.iskandar.qoronguqasr",
+  "appName": "Qorongu Qasr 3D",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#040509",
+    "allowMixedContent": true
+  }
+}
